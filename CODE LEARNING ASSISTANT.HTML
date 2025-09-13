@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMaster - Learn Programming Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .progress-bar { transition: width 0.5s ease; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-indigo-600">💻 CodeMaster</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+                    <a href="#courses" class="text-gray-700 hover:text-indigo-600 font-medium">Courses</a>
+                    <a href="#features" class="text-gray-700 hover:text-indigo-600 font-medium">Features</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-indigo-600 font-medium">Pricing</a>
+                </div>
+                <div class="flex space-x-4">
+                    <button class="text-indigo-600 hover:text-indigo-800 font-medium">Sign In</button>
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">Learn to Code<br>Your Future</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Master programming with interactive lessons, real projects, and personalized learning paths. Join over 100,000 students worldwide.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Start Learning Free</button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition">Watch Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-indigo-600">100K+</div>
+                    <div class="text-gray-600">Students</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-indigo-600">50+</div>
+                    <div class="text-gray-600">Courses</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-indigo-600">95%</div>
+                    <div class="text-gray-600">Success Rate</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-indigo-600">24/7</div>
+                    <div class="text-gray-600">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Popular Courses</h2>
+                <p class="text-xl text-gray-600">Choose from our comprehensive curriculum</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- JavaScript Course -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-yellow-400 h-48 flex items-center justify-center">
+                        <div class="text-6xl">🟨</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full">Beginner</span>
+                            <span class="text-gray-500">⭐ 4.9</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">JavaScript Fundamentals</h3>
+                        <p class="text-gray-600 mb-4">Learn the basics of JavaScript programming from variables to functions and DOM manipulation.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500">👥 15,234 students</span>
+                            <span class="text-sm text-gray-500">⏱️ 8 hours</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Progress</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-yellow-400 h-2 rounded-full progress-bar" style="width: 0%" id="js-progress"></div>
+                            </div>
+                        </div>
+                        <button onclick="startCourse('js')" class="w-full bg-yellow-400 text-yellow-900 py-2 rounded-lg font-semibold hover:bg-yellow-500 transition">Start Course</button>
+                    </div>
+                </div>
+
+                <!-- Python Course -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-blue-500 h-48 flex items-center justify-center">
+                        <div class="text-6xl">🐍</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">Beginner</span>
+                            <span class="text-gray-500">⭐ 4.8</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Python Programming</h3>
+                        <p class="text-gray-600 mb-4">Master Python from basics to advanced concepts including data structures and algorithms.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500">👥 22,156 students</span>
+                            <span class="text-sm text-gray-500">⏱️ 12 hours</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Progress</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full progress-bar" style="width: 0%" id="python-progress"></div>
+                            </div>
+                        </div>
+                        <button onclick="startCourse('python')" class="w-full bg-blue-500 text-white py-2 rounded-lg font-semibold hover:bg-blue-600 transition">Start Course</button>
+                    </div>
+                </div>
+
+                <!-- React Course -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-cyan-400 h-48 flex items-center justify-center">
+                        <div class="text-6xl">⚛️</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-orange-100 text-orange-800 text-sm px-3 py-1 rounded-full">Intermediate</span>
+                            <span class="text-gray-500">⭐ 4.9</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">React Development</h3>
+                        <p class="text-gray-600 mb-4">Build modern web applications with React, hooks, and state management.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500">👥 18,943 students</span>
+                            <span class="text-sm text-gray-500">⏱️ 15 hours</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Progress</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-cyan-400 h-2 rounded-full progress-bar" style="width: 0%" id="react-progress"></div>
+                            </div>
+                        </div>
+                        <button onclick="startCourse('react')" class="w-full bg-cyan-400 text-cyan-900 py-2 rounded-lg font-semibold hover:bg-cyan-500 transition">Start Course</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Code Editor Demo -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Try Our Interactive Editor</h2>
+                <p class="text-xl text-gray-600">Write, run, and test your code instantly</p>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl">
+                <div class="bg-gray-800 px-6 py-3 flex items-center space-x-2">
+                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    <span class="text-gray-400 ml-4">main.js</span>
+                </div>
+                <div class="p-6">
+                    <textarea id="codeEditor" class="w-full h-64 bg-gray-900 text-green-400 font-mono text-sm resize-none outline-none" placeholder="// Write your JavaScript code here
+function greetUser(name) {
+    return `Hello, ${name}! Welcome to CodeMaster!`;
+}
+
+console.log(greetUser('Developer'));">// Write your JavaScript code here
+function greetUser(name) {
+    return `Hello, ${name}! Welcome to CodeMaster!`;
+}
+
+console.log(greetUser('Developer'));</textarea>
+                    <div class="flex justify-between items-center mt-4">
+                        <button onclick="runCode()" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition flex items-center">
+                            ▶️ Run Code
+                        </button>
+                        <button onclick="clearCode()" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition">
+                            Clear
+                        </button>
+                    </div>
+                    <div class="mt-4 bg-black rounded-lg p-4">
+                        <div class="text-gray-400 text-sm mb-2">Output:</div>
+                        <div id="output" class="text-green-400 font-mono text-sm min-h-[2rem]">Click "Run Code" to see the output</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose CodeMaster?</h2>
+                <p class="text-xl text-gray-600">Everything you need to become a successful developer</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🎯</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Personalized Learning</h3>
+                    <p class="text-gray-600">AI-powered recommendations adapt to your learning style and pace.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💻</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Hands-on Projects</h3>
+                    <p class="text-gray-600">Build real applications and add them to your portfolio.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Community Support</h3>
+                    <p class="text-gray-600">Connect with fellow learners and get help from mentors.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🏆</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Certificates</h3>
+                    <p class="text-gray-600">Earn industry-recognized certificates upon completion.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📱</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Mobile Learning</h3>
+                    <p class="text-gray-600">Learn anywhere with our mobile-optimized platform.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Instant Feedback</h3>
+                    <p class="text-gray-600">Get immediate feedback on your code and progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Choose Your Plan</h2>
+                <p class="text-xl text-gray-600">Start free, upgrade when you're ready</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Free Plan -->
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-4">Free</h3>
+                    <div class="text-4xl font-bold mb-6">$0<span class="text-lg text-gray-500">/month</span></div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 5 courses access</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Basic code editor</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Community support</li>
+                        <li class="flex items-center"><span class="text-gray-400 mr-2">✗</span> Certificates</li>
+                    </ul>
+                    <button class="w-full bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">Get Started</button>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="bg-indigo-600 text-white rounded-xl p-8 text-center transform scale-105 shadow-xl">
+                    <div class="bg-yellow-400 text-yellow-900 text-sm px-3 py-1 rounded-full inline-block mb-4">Most Popular</div>
+                    <h3 class="text-2xl font-bold mb-4">Pro</h3>
+                    <div class="text-4xl font-bold mb-6">$29<span class="text-lg opacity-75">/month</span></div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> All courses access</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Advanced code editor</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Priority support</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Certificates</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> 1-on-1 mentoring</li>
+                    </ul>
+                    <button class="w-full bg-white text-indigo-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Start Pro Trial</button>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+                    <div class="text-4xl font-bold mb-6">$99<span class="text-lg text-gray-500">/month</span></div>
+                    <ul class="space-y-3 mb-8 text-left">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Everything in Pro</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Team management</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Custom courses</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Analytics dashboard</li>
+                    </ul>
+                    <button class="w-full bg-gray-900 text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">💻 CodeMaster</div>
+                    <p class="text-gray-400">Empowering the next generation of developers through interactive learning.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Courses</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">JavaScript</a></li>
+                        <li><a href="#" class="hover:text-white">Python</a></li>
+                        <li><a href="#" class="hover:text-white">React</a></li>
+                        <li><a href="#" class="hover:text-white">Node.js</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">About</a></li>
+                        <li><a href="#" class="hover:text-white">Careers</a></li>
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white">Community</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 CodeMaster. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Course progress tracking
+        const courseProgress = {
+            js: 0,
+            python: 0,
+            react: 0
+        };
+
+        function startCourse(courseType) {
+            const progressBar = document.getElementById(`${courseType}-progress`);
+            const progressText = progressBar.parentElement.querySelector('span:last-child');
+            
+            // Simulate course progress
+            let progress = courseProgress[courseType];
+            progress += 25;
+            if (progress > 100) progress = 100;
+            
+            courseProgress[courseType] = progress;
+            progressBar.style.width = progress + '%';
+            progressText.textContent = progress + '%';
+            
+            // Show completion message
+            if (progress === 100) {
+                alert(`🎉 Congratulations! You've completed the ${courseType.toUpperCase()} course!`);
+            } else {
+                alert(`📚 Great! You've started the ${courseType.toUpperCase()} course. Progress: ${progress}%`);
+            }
+        }
+
+        // Code editor functionality
+        function runCode() {
+            const code = document.getElementById('codeEditor').value;
+            const output = document.getElementById('output');
+            
+            try {
+                // Create a safe environment to execute code
+                const originalLog = console.log;
+                let capturedOutput = [];
+                
+                console.log = function(...args) {
+                    capturedOutput.push(args.map(arg => 
+                        typeof arg === 'object' ? JSON.stringify(arg) : String(arg)
+                    ).join(' '));
+                };
+                
+                // Execute the code
+                eval(code);
+                
+                // Restore console.log
+                console.log = originalLog;
+                
+                // Display output
+                if (capturedOutput.length > 0) {
+                    output.innerHTML = capturedOutput.join('<br>');
+                } else {
+                    output.innerHTML = 'Code executed successfully (no output)';
+                }
+                
+            } catch (error) {
+                output.innerHTML = `<span class="text-red-400">Error: ${error.message}</span>`;
+            }
+        }
+
+        function clearCode() {
+            document.getElementById('codeEditor').value = '';
+            document.getElementById('output').innerHTML = 'Click "Run Code" to see the output';
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some sample interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate stats on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumbers = entry.target.querySelectorAll('.text-3xl');
+                        statNumbers.forEach(stat => {
+                            const finalNumber = stat.textContent;
+                            let currentNumber = 0;
+                            const increment = parseInt(finalNumber) / 50;
+                            
+                            const timer = setInterval(() => {
+                                currentNumber += increment;
+                                if (currentNumber >= parseInt(finalNumber)) {
+                                    stat.textContent = finalNumber;
+                                    clearInterval(timer);
+                                } else {
+                                    stat.textContent = Math.floor(currentNumber) + (finalNumber.includes('K') ? 'K+' : finalNumber.includes('%') ? '%' : '');
+                                }
+                            }, 30);
+                        });
+                    }
+                });
+            });
+
+            const statsSection = document.querySelector('.grid.grid-cols-2.md\\:grid-cols-4');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e5bbeda1389f43',t:'MTc1Nzc0NjQ3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
